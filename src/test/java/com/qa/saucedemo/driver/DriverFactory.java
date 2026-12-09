@@ -45,7 +45,12 @@ public final class DriverFactory {
                 driver = new ChromeDriver(o);
             }
         }
-        driver.manage().window().maximize();
+        // maximize() shrinks a headless window (CI) - keep the 1920x1080 set above there
+        if (!headless) {
+            driver.manage().window().maximize();
+        } else {
+            driver.manage().window().setSize(new org.openqa.selenium.Dimension(1920, 1080));
+        }
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getInt("pageLoadTimeout", 60)));
         DRIVER.set(driver);
         return driver;
