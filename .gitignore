@@ -1,0 +1,9 @@
+/target/
+/test-output/
+/reports/
+.settings/
+.project
+.classpath
+.idea/
+*.iml
+.env

@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemo - Known Bugs (expected to fail)" verbose="1">
+    <listeners>
+        <listener class-name="com.qa.saucedemo.listeners.TestListener"/>
+        <listener class-name="com.qa.saucedemo.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="SauceDemo - Known Bugs (expected to fail)">
+        <groups><run><include name="knownbugs"/></run></groups>
+        <classes>
+            <class name="com.qa.saucedemo.tests.ProblemUserTest"/>
+        </classes>
+    </test>
+</suite>

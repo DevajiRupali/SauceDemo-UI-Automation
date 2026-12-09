@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemo - Cross Browser" verbose="1" parallel="tests" thread-count="3">
+    <listeners>
+        <listener class-name="com.qa.saucedemo.listeners.TestListener"/>
+    </listeners>
+    <test name="chrome">
+        <parameter name="browser" value="chrome"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.saucedemo.tests.LoginTest"/>
+            <class name="com.qa.saucedemo.tests.InventoryTest"/>
+            <class name="com.qa.saucedemo.tests.CartTest"/>
+            <class name="com.qa.saucedemo.tests.CheckoutTest"/>
+        </classes>
+    </test>
+    <test name="edge">
+        <parameter name="browser" value="edge"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.saucedemo.tests.LoginTest"/>
+            <class name="com.qa.saucedemo.tests.InventoryTest"/>
+            <class name="com.qa.saucedemo.tests.CartTest"/>
+            <class name="com.qa.saucedemo.tests.CheckoutTest"/>
+        </classes>
+    </test>
+    <test name="firefox">
+        <parameter name="browser" value="firefox"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <classes>
+            <class name="com.qa.saucedemo.tests.LoginTest"/>
+            <class name="com.qa.saucedemo.tests.InventoryTest"/>
+            <class name="com.qa.saucedemo.tests.CartTest"/>
+            <class name="com.qa.saucedemo.tests.CheckoutTest"/>
+        </classes>
+    </test>
+</suite>

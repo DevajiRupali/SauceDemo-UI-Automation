@@ -1,0 +1,52 @@
+name: SauceDemo UI Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'TestNG suite'
+        default: 'smoke.xml'
+        type: choice
+        options: [ smoke.xml, sanity.xml, regression.xml ]
+  schedule:
+    - cron: '30 2 * * 1-5'   # nightly regression, weekdays
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Pick suite
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then echo "suite=regression.xml" >> $GITHUB_OUTPUT;
+          elif [ -n "${{ github.event.inputs.suite }}" ]; then echo "suite=${{ github.event.inputs.suite }}" >> $GITHUB_OUTPUT;
+          else echo "suite=smoke.xml" >> $GITHUB_OUTPUT; fi
+
+      - name: Run tests
+        run: mvn -B clean test -Dsuite=${{ steps.pick.outputs.suite }} -Dheadless=true
+
+      - name: Upload Extent report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: reports/
+
+      - name: Publish TestNG results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-results
+          path: target/surefire-reports/
