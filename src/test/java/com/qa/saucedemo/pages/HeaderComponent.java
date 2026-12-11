@@ -32,12 +32,12 @@ public class HeaderComponent extends BasePage {
 
     public LoginPage logout() {
         click(menuButton);
-        click(logout);
+        jsClick(logout);   // menu slides in; a normal click can land mid-animation
         return new LoginPage(driver);
     }
 
     public void resetAppState() {
         click(menuButton);
-        click(resetApp);
+        jsClick(resetApp); // menu slides in; a normal click can land mid-animation
     }
 }
