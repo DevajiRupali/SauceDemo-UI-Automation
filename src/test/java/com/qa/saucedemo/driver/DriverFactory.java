@@ -41,7 +41,15 @@ public final class DriverFactory {
             default: {
                 ChromeOptions o = new ChromeOptions();
                 if (headless) o.addArguments("--headless=new");
-                o.addArguments("--window-size=1920,1080", "--disable-notifications", "--disable-search-engine-choice-screen");
+                o.addArguments("--window-size=1920,1080", "--disable-notifications", "--disable-search-engine-choice-screen",
+                        "--disable-features=PasswordLeakDetection");
+                // Chrome's "Change your password" breach popup appears after logging in with the public demo
+                // password and swallows normal clicks; switch the password manager off for test runs.
+                java.util.Map<String, Object> prefs = new java.util.HashMap<>();
+                prefs.put("credentials_enable_service", false);
+                prefs.put("profile.password_manager_enabled", false);
+                prefs.put("profile.password_manager_leak_detection", false);
+                o.setExperimentalOption("prefs", prefs);
                 driver = new ChromeDriver(o);
             }
         }
